@@ -90,7 +90,7 @@ st.markdown(
     """
 Auf einer Quadratik konvergiert der **Gradientenabstieg** genau dann, wenn die Schrittweite η unter 2/λ ([Stück 1](https://github.com/sebastian-hanisch/fixpunkt-iteration-demo), die Schwelle steht scharf in
 [gradient-descent-demo](https://github.com/sebastian-hanisch/gradient-descent-demo)); darüber wächst die Iteration. Bei einer **nichtlinearen** Funktion bleibt die Bahn jenseits der Schwelle oft beschränkt (im Spielmodell als **Zyklus** oder
-chaotisch). Die Demo misst das an einem Spielmodell (von Hand gewählt, keine Quelle): f(x, y) = ½(x·y − 1)². Dazu das **Newton-Verfahren** für z³ = 1, dessen Einzugsgebiete eine fraktale Grenze haben.
+chaotisch). Die Demo misst das an einem Spielmodell (von Hand gewählt; dieselbe Funktion untersuchen Wang u. a., ICLR 2022): f(x, y) = ½(x·y − 1)². Dazu das **Newton-Verfahren** für z³ = 1, dessen Einzugsgebiete eine fraktale Grenze haben.
 
 Weiter unten: fünf Experimente (**🔬**), **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
@@ -100,7 +100,7 @@ with st.expander("So funktioniert Schrittweite als Dynamik", expanded=True):
     st.markdown(
         """
 1. **Das Modell.** f(x, y) = ½(x·y − 1)² hat als Minima die Kurve x·y = 1. Die **Schärfe** eines Minimums ist der größte Eigenwert der Hesse-Matrix dort, S = x² + y² (mindestens 2, bei x = y = 1).
-2. **Der Schritt.** GD rechnet (x, y) → (x − η·y·c, y − η·x·c) mit c = x·y − 1. Dabei wird die Differenz D = x² − y² mit dem Faktor 1 − η²c² multipliziert: sie schrumpft für |ηc| < 1 und im Mittel stärker bei größerem η. Im Mittel läuft GD deshalb zu **flacheren** Minima.
+2. **Der Schritt.** GD rechnet (x, y) → (x − η·y·c, y − η·x·c) mit c = x·y − 1. Dabei wird die Differenz D = x² − y² mit dem Faktor 1 − η²c² multipliziert. Für 0 < |ηc| < 1 schrumpft |D|, und auf den Minima heißt kleineres |D| **flacher**. Für η ≤ min{4/(x₀² + y₀² + 4), 1/3} ist bewiesen (Wang u. a., ICLR 2022), dass GD außer für Starts aus einer Nullmenge zu einem Minimum mit S ≤ 2/η läuft; für größere η ist das hier nur gezählt (Experiment 2).
 3. **Stabilität.** Ein Minimum mit Schärfe S ist für GD stabil genau dann, wenn η·S < 2. Für η > 1 ist 2/η < 2: **kein Minimum ist mehr stabil**; bei η = 1 ist (1; 1) nur grenzstabil.
 4. **Was dann geschieht.** Auf der Diagonalen x = y ist GD die Abbildung t → (1 + η)t − ηt³: Periodenverdopplung bei η = 1 und η = √5 − 1, dann Chaos.
 5. **Newton** ist ein Fixpunktverfahren in der komplexen Ebene; jede der drei Wurzeln von z³ = 1 hat ein Einzugsgebiet, die Grenze dazwischen ist ein Fraktal.
@@ -236,7 +236,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Ein selbst gewähltes Spielmodell** f = ½(x·y − 1)² | Keine der gelesenen Arbeiten wurde auf dieses Modell geprüft. Die Schärfe der Minima und die Zyklen jenseits von 2/η sind für dieses Modell gemessen (die Schwellen 1 und √5 − 1 zusätzlich exakt hergeleitet), nicht für Netze. | – |
+| **Ein selbst gewähltes Spielmodell** f = ½(x·y − 1)² | Wang u. a. (ICLR 2022) behandeln diese Funktion und beweisen für kleine η die Konvergenz zu einem Minimum mit S ≤ 2/η. Die Zählungen dieser Demo, die Schärfe der Minima und die Zyklen jenseits von 2/η sind eigene Messungen für dieses Modell (die Schwellen 1 und √5 − 1 zusätzlich exakt hergeleitet), nicht für Netze. | – |
 | **Kein Netz, keine stochastischen Gradienten** | Cohen u. a. beschreiben für Netze, dass die Schärfe am Rand von 2/η bleibt; hier ist das nicht gemessen. Damian u. a. nennen die Dynamik „far from being chaotic“, bei mehreren instabilen Eigenwerten dagegen „significantly more chaotic“. Das Spielmodell hat auf der Diagonalen nur eine instabile Richtung. | [gradient-descent-demo](https://github.com/sebastian-hanisch/gradient-descent-demo) |
 | **Ein Startquadrat, 900 Starts, 6000 Schritte** | Sehr langsam konvergierende Starts würden als „beschränkt“ gezählt (bei η = 0,99 gab es keinen, bei η = 1,0 sind es die 366 beschränkten); die Zählungen gelten für dieses Raster, nicht für alle Startpunkte. | – |
 | **Chaos nur auf der Diagonalen, Gitter 0,0125** | Die Verdopplungsschwellen 1 und √5 − 1 sind exakt, die weiteren numerisch; die Abgrenzung von Chaos nutzt den Lyapunov-Exponenten über 0,003. | [Stück 2: logistische Abbildung](https://github.com/sebastian-hanisch/logistische-abbildung-demo) |
@@ -260,7 +260,7 @@ with st.expander("📐 Mathematische Formulierung"):
 
 **Newton.** $N(z) = z - \dfrac{z^3 - 1}{3 z^2} = \dfrac{2 z^3 + 1}{3 z^2}$; nahe einer Wurzel gilt $e' \approx e^2$. Mit $\omega = e^{2\pi i/3}$ ist $N(\omega z) = \omega N(z)$, daher haben die drei Einzugsgebiete in einer Kreisscheibe um $0$ gleiche Größe. Die Dimension der Grenze folgt aus dem Unsicherheitsexponenten $\alpha$ (Anteil der Punkte, die bei einer Störung $\varepsilon$ das Gebiet wechseln, wächst wie $\varepsilon^\alpha$) als $D = 2 - \alpha$ und aus der Box-Zählung.
 
-**Quellen.** Cohen u. a., ICLR 2021 (im Wortlaut gelesen): Schärfe ist der größte Eigenwert der Hesse-Matrix; auf Quadratiken ist GD stabil genau dann, wenn die Schärfe unter $2/\eta$ liegt; bei Netzen bleibt sie am Rand von $2/\eta$. Damian, Nichani, Lee, ICLR 2023 (im Wortlaut gelesen). Die Messungen dieser Demo sind eigene.
+**Quellen.** Cohen u. a., ICLR 2021 (im Wortlaut gelesen): Schärfe ist der größte Eigenwert der Hesse-Matrix; auf Quadratiken ist GD stabil genau dann, wenn die Schärfe unter $2/\eta$ liegt; bei Netzen bleibt sie am Rand von $2/\eta$. Damian, Nichani, Lee, ICLR 2023 (im Wortlaut gelesen). Wang, Chen, Zhao, Tao, ICLR 2022 (arXiv 2110.03677; Theoreme 3.1 und 3.2, Anhänge B und E gelesen): dieselbe Funktion $(1 - xy)^2/2$; für $\eta \le \min\{4/(x_0^2 + y_0^2 + 4),\, 1/3\}$ konvergiert GD außer für Starts aus einer Nullmenge zu einem Minimum mit $x^2 + y^2 \le 2/\eta$. Die Messungen dieser Demo sind eigene.
         """
     )
 

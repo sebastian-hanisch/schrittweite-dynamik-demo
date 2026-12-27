@@ -16,7 +16,7 @@ Eine feste Schrittweite η ist eine Entscheidung über Stabilität: Ein Minimum 
 
 ## Modell
 
-**Spielmodell, von Hand gewählt, keine Quelle:** f(x, y) = ½(x·y − 1)². Die Minima sind die Kurve x·y = 1 mit der Schärfe S = x² + y² ≥ 2. Der GD-Schritt ist (x, y) → (x − η·y·c, y − η·x·c) mit c = x·y − 1;
+**Spielmodell, von Hand gewählt:** f(x, y) = ½(x·y − 1)². Dieselbe Funktion, als (1 − xy)²/2 geschrieben, untersuchen Wang, Chen, Zhao und Tao (ICLR 2022, [arXiv 2110.03677](https://arxiv.org/abs/2110.03677)); die Zahlen dieser Demo sind eigene Messungen. Die Minima sind die Kurve x·y = 1 mit der Schärfe S = x² + y² ≥ 2. Der GD-Schritt ist (x, y) → (x − η·y·c, y − η·x·c) mit c = x·y − 1;
 daraus folgt x′² − y′² = (x² − y²)(1 − η²c²) (exakt). Auf der Diagonalen x = y = t ist GD die Abbildung t → (1 + η)t − ηt³. Die Formeln stehen im 📐-Expander der App.
 
 ## Methodik
@@ -48,8 +48,7 @@ Alle Zahlen gelten im Spielmodell f = ½(x·y − 1)² und für das genannte Ras
 | Start (3; 0,1) | η = 0,3 konvergiert (Schärfe 2,7074 gegen 2/η = 6,667), η = 0,49 und η = 0,5 divergieren | `test_the_handbook_start_converges_at_0_3_…` |
 
 **Aussagen mit ihren Voraussetzungen.** „Kein erreichtes Minimum hat S ≥ 2/η“ ist eine Zählung über die 9 Schrittweiten und das 900er Raster, dazu die Zufallsstarts (Starts mit |x·y − 1| < 10⁻⁹ ausgenommen, sie sind Fixpunkte); keine Aussage über alle
-Startpunkte. „Für η > 1 konvergiert kein Start“ folgt zusätzlich aus 2/η < 2 ≤ S; bei η = 1 ist (1; 1) mit S = 2 = 2/η nur grenzstabil und wird von den 366 beschränkten Bahnen langsam angelaufen (siehe die Zählung oben). Dass GD hier im Mittel zu flacheren Minima läuft, erklärt die Identität x′² − y′² = (x² − y²)(1 − η²c²) plausibel, aber nicht bewiesen: Auf der Kurve x·y = 1 gilt S = √(4 + D²), und D
-wird je Schritt mit 1 − η²c² multipliziert, schrumpft also für |η·c| < 1 und im Mittel stärker bei größerem η (der Faktor hängt vom Pfad ab); das gilt für dieses Modell. Die Größe η·λ_max(Hesse) liegt im Zeitmittel bei 2,005, 2,025 und 2,369: „um 2“ trifft bei η = 1,01 und 1,05 zu, bei η = 1,3 schwankt sie von 0,79 bis 4,11.
+Startpunkte. „Für η > 1 konvergiert kein Start“ folgt zusätzlich aus 2/η < 2 ≤ S; bei η = 1 ist (1; 1) mit S = 2 = 2/η nur grenzstabil und wird von den 366 beschränkten Bahnen langsam angelaufen (siehe die Zählung oben). Warum GD bei flachen Minima landen kann, zeigt die Identität x′² − y′² = (x² − y²)(1 − η²c²): Auf der Kurve x·y = 1 gilt S = √(4 + D²) mit D = x² − y², und |D| schrumpft in jedem Schritt mit 0 < |η·c| < 1. Die Identität allein sagt nichts über den ganzen Pfad, weil c vom Pfad abhängt. Bewiesen ist von Wang u. a. (ICLR 2022, Theoreme 3.1 und 3.2) für η ≤ min{4/(x₀² + y₀² + 4), 1/3}: GD konvergiert, außer für Starts aus einer Nullmenge, zu einem Minimum mit S ≤ 2/η. Für größere η steht hier nur die Zählung. Die Größe η·λ_max(Hesse) liegt im Zeitmittel bei 2,005, 2,025 und 2,369: „um 2“ trifft bei η = 1,01 und 1,05 zu, bei η = 1,3 schwankt sie von 0,79 bis 4,11.
 
 ## Befunde und Korrekturen gegenüber dem Plan
 

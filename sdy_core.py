@@ -1,6 +1,6 @@
 """Kern: Gradientenabstieg (GD) auf f(x, y) = 1/2 (x y - 1)^2, die Diagonalabbildung t -> (1 + eta) t - eta t^3, Newton-Verfahren für z^3 = 1.
 
-Modell von Hand gewählt (keine Quelle): Minima auf der Kurve x y = 1 mit Schärfe S = x^2 + y^2 >= 2 (größter Eigenwert der Hesse-Matrix dort).
+Modell von Hand gewählt (dieselbe Funktion untersuchen Wang u. a., ICLR 2022): Minima auf der Kurve x y = 1 mit Schärfe S = x^2 + y^2 >= 2 (größter Eigenwert der Hesse-Matrix dort).
 Alle Schrittfunktionen rechnen mit gewöhnlicher Arithmetik und akzeptieren deshalb auch `fractions.Fraction` (Handbeispiele und Tests mit exakten Brüchen)."""
 
 import math
